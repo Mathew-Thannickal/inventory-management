@@ -2,13 +2,13 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title th:text="${pageTitle}">Inventory Dashboard</title>
+  <title th:text="${pageTitle} ?: (${title} ?: 'Inventory Dashboard')">Inventory Dashboard</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link th:href="@{/css/app.css}" rel="stylesheet"/>
 </head>
 <body>
 <header>
-  <h1 th:text="${pageTitle}">Inventory Dashboard</h1>
+  <h1 th:text="${pageTitle} ?: (${title} ?: 'Inventory Dashboard')">Inventory Dashboard</h1>
   <nav>
     <a th:href="@{/}">Home</a> |
     <a th:href="@{/products}">Products</a> |
@@ -24,6 +24,84 @@
       <li>Low Stock Items: <span th:text="${lowStock}">—</span></li>
       <li>Today’s Sales: <span th:text="${todaySales}">—</span></li>
     </ul>
+  </section>
+
+  <section class="features-section">
+    <h2>Features (Demo)</h2>
+    <div class="features-grid">
+      <a href="#" class="feature-card" aria-label="Point of Sale (demo)">
+        <div class="feature-emoji" aria-hidden="true">🧾</div>
+        <div class="feature-title">Point of Sale</div>
+        <div class="feature-desc">Sell items — demo only</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Products (demo)">
+        <div class="feature-emoji" aria-hidden="true">📦</div>
+        <div class="feature-title">Products</div>
+        <div class="feature-desc">Browse and manage catalog</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Inventory (demo)">
+        <div class="feature-emoji" aria-hidden="true">🏷️</div>
+        <div class="feature-title">Inventory</div>
+        <div class="feature-desc">Stock levels and adjustments</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Suppliers (demo)">
+        <div class="feature-emoji" aria-hidden="true">🚚</div>
+        <div class="feature-title">Suppliers</div>
+        <div class="feature-desc">Vendors and purchase orders</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Customers (demo)">
+        <div class="feature-emoji" aria-hidden="true">🧑‍🤝‍🧑</div>
+        <div class="feature-title">Customers</div>
+        <div class="feature-desc">Profiles and segments</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Sales (demo)">
+        <div class="feature-emoji" aria-hidden="true">💳</div>
+        <div class="feature-title">Sales</div>
+        <div class="feature-desc">Orders and invoices</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Purchasing (demo)">
+        <div class="feature-emoji" aria-hidden="true">🧾</div>
+        <div class="feature-title">Purchasing</div>
+        <div class="feature-desc">Replenishment and receiving</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Reports (demo)">
+        <div class="feature-emoji" aria-hidden="true">📊</div>
+        <div class="feature-title">Reports</div>
+        <div class="feature-desc">KPIs and insights</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Analytics (demo)">
+        <div class="feature-emoji" aria-hidden="true">📈</div>
+        <div class="feature-title">Analytics</div>
+        <div class="feature-desc">Trends and forecasting</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Users (demo)">
+        <div class="feature-emoji" aria-hidden="true">👤</div>
+        <div class="feature-title">Users</div>
+        <div class="feature-desc">Roles and permissions</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Settings (demo)">
+        <div class="feature-emoji" aria-hidden="true">⚙️</div>
+        <div class="feature-title">Settings</div>
+        <div class="feature-desc">System configuration</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+      <a href="#" class="feature-card" aria-label="Alerts (demo)">
+        <div class="feature-emoji" aria-hidden="true">🔔</div>
+        <div class="feature-title">Alerts</div>
+        <div class="feature-desc">Notifications and thresholds</div>
+        <span class="feature-badge">Dummy</span>
+      </a>
+    </div>
   </section>
 </main>
 
