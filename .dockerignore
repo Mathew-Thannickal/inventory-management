@@ -1,0 +1,7 @@
+target/
+.git/
+.gitignore
+**/*.class
+**/*.log
+node_modules/
+.DS_Store
