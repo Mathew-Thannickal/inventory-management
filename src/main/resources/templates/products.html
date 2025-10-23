@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:replace="layout :: content">
+  <h2 class="mb-3">Products</h2>
+
+  <div th:if="${dbDown}" class="alert alert-warning">Database unavailable; showing fallback list.</div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>SKU</th>
+        <th>Name</th>
+        <th class="text-end">Price</th>
+        <th class="text-end">Quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="p : ${products}">
+        <td th:text="${p.id}">1</td>
+        <td th:text="${p.sku}">SKU-001</td>
+        <td th:text="${p.name}">Sample</td>
+        <td class="text-end" th:text="${#numbers.formatDecimal(p.price,1,2)}">0.00</td>
+        <td class="text-end" th:text="${p.quantity}">0</td>
+      </tr>
+    </tbody>
+  </table>
+</html>

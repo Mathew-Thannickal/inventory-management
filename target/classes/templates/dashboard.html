@@ -1,34 +1,17 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title th:text="${pageTitle}">Inventory Dashboard</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link th:href="@{/css/app.css}" rel="stylesheet"/>
-</head>
-<body>
-<header>
-  <h1 th:text="${pageTitle}">Inventory Dashboard</h1>
-  <nav>
-    <a th:href="@{/}">Home</a> |
-    <a th:href="@{/products}">Products</a> |
-    <a th:href="@{/reports}">Reports</a>
-  </nav>
-</header>
-
-<main>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:replace="layout :: content">
+  <h2 class="mb-3" th:text="${pageTitle}">Inventory Dashboard</h2>
   <section>
-    <h2>Quick Stats</h2>
-    <ul>
-      <li>Total Products: <span th:text="${totalProducts}">—</span></li>
-      <li>Low Stock Items: <span th:text="${lowStock}">—</span></li>
-      <li>Today’s Sales: <span th:text="${todaySales}">—</span></li>
+    <ul class="list-group">
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Total Products <span class="badge bg-primary rounded-pill" th:text="${totalProducts}">—</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Low Stock Items <span class="badge bg-warning text-dark rounded-pill" th:text="${lowStock}">—</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Today’s Sales <span class="badge bg-success rounded-pill" th:text="${todaySales}">—</span>
+      </li>
     </ul>
   </section>
-</main>
-
-<footer>
-  <small>© InventoryPro</small>
-</footer>
-</body>
 </html>
