@@ -1,4 +1,4 @@
-package com.example.inventory.web;
+package com.example.inventory.config;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

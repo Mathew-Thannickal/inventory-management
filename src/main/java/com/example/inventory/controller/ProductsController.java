@@ -1,20 +1,20 @@
-package com.example.inventory.web;
+package com.example.inventory.controller;
 
+import com.example.inventory.model.ProductEntity;
+import com.example.inventory.service.ProductService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import com.example.inventory.service.ProductService;
-import com.example.inventory.model.ProductEntity;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 @Controller
-public class InventoryWebController {
+public class ProductsController {
     private final ProductService productService;
 
-    public InventoryWebController(ProductService productService) {
+    public ProductsController(ProductService productService) {
         this.productService = productService;
     }
 

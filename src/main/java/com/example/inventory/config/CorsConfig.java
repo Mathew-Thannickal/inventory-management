@@ -1,4 +1,4 @@
-package com.example.inventory;
+package com.example.inventory.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +15,7 @@ public class CorsConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
                         .allowedOrigins(
-                                "https://your-webflow-site.webflow.io",  // replace with your Webflow site URL
+                                "https://your-webflow-site.webflow.io",
                                 "http://localhost:8080"
                         )
                         .allowedMethods("GET", "POST", "PUT", "DELETE")

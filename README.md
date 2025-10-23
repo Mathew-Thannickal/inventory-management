@@ -32,8 +32,8 @@ export SERVER_PORT=8080
 
 ## Build & Run
 ```bash
-mvn -U clean package
-mvn spring-boot:run
+./mvnw -U clean package
+./mvnw spring-boot:run
 ```
 Visit `http://localhost:8080/`.
 
@@ -53,3 +53,14 @@ Configured via `src/main/resources/application.properties` with env overrides. J
 
 ## CI
 GitHub Actions workflow at `.github/workflows/build.yml` builds with Java 21, caches Maven, runs tests, and uploads the JAR.
+
+## Docker
+Build and run the container:
+```bash
+docker build -t inventory-app .
+docker run --rm -p 8080:8080 \
+  -e SPRING_DATASOURCE_URL="jdbc:sqlserver://host.docker.internal:1433;databaseName=InventoryPro;encrypt=true;trustServerCertificate=true" \
+  -e SPRING_DATASOURCE_USERNAME=sa \
+  -e SPRING_DATASOURCE_PASSWORD=YourStrong!Passw0rd \
+  --name inventory inventory-app
+```

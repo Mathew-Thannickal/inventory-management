@@ -21,8 +21,8 @@ jobs:
           java-version: '21'
           cache: 'maven'
 
-      - name: Build with Maven
-        run: mvn -U -B -DskipTests=false clean verify
+      - name: Build with Maven Wrapper
+        run: ./mvnw -U -B -DskipTests=false clean verify
 
       - name: Upload JAR artifact
         if: success()
